@@ -29,6 +29,12 @@ export class Scanner {
       case ")":
         this.addToken(TokenType.RIGHT_PAREN, ")");
         break;
+      case "{":
+        this.addToken(TokenType.LEFT_BRACE, "{");
+        break;
+      case "}":
+        this.addToken(TokenType.RIGHT_BRACE, "}");
+        break;
       default:
         // Unkown characters are ignored for now
         break;
