@@ -1,4 +1,6 @@
 import fs from "fs";
+import { Scanner } from "./scanner";
+import { TokenType } from "./token";
 
 const args: string[] = process.argv.slice(2); // Skip the first two arguments (node path and script path)
 
@@ -22,6 +24,9 @@ const filename: string = args[1];
 // TODO: Uncomment the code below to pass the first stage
 
 const fileContent: string = fs.readFileSync(filename, "utf8");
+
+const scanner = new Scanner(fileContent);
+const tokens = scanner.scanTokens();
 
 if (fileContent.length !== 0) {
   throw new Error("Scanner not implemented");
