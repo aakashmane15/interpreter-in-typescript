@@ -28,8 +28,6 @@ const fileContent: string = fs.readFileSync(filename, "utf8");
 const scanner = new Scanner(fileContent);
 const tokens = scanner.scanTokens();
 
-if (fileContent.length !== 0) {
-  throw new Error("Scanner not implemented");
-} else {
-  console.log("EOF  null");
+for (const token of tokens) {
+  console.log(`${TokenType[token.type]} ${token.lexeme} ${token.literal}`);
 }
