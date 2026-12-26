@@ -4,6 +4,7 @@ export enum TokenType {
   MINUS,
   PLUS,
   SEMICOLON,
+  SLASH,
   STAR,
   LEFT_PAREN,
   RIGHT_PAREN,
