@@ -1,50 +1,90 @@
-[![progress-banner](https://backend.codecrafters.io/progress/interpreter/252d157c-c602-4438-969a-c34a9b81f5ec)](https://app.codecrafters.io/users/aakashmane15?r=2qF)
+# Interpreter in TypeScript
 
-This is a starting point for TypeScript solutions to the
-["Build your own Interpreter" Challenge](https://app.codecrafters.io/courses/interpreter/overview).
+A from-scratch implementation of an interpreter for **Lox**, built in **TypeScript** as part of the [CodeCrafters Build Your Own Interpreter challenge](https://app.codecrafters.io/courses/interpreter).
 
-This challenge follows the book
-[Crafting Interpreters](https://craftinginterpreters.com/) by Robert Nystrom.
+The goal of this project is to understand how programming languages work under the hood by implementing the core stages of an interpreter step by step.
 
-In this challenge you'll build an interpreter for
-[Lox](https://craftinginterpreters.com/the-lox-language.html), a simple
-scripting language. Along the way, you'll learn about tokenization, ASTs,
-tree-walk interpreters and more.
+> **Status:** Work in progress. Features will be documented here as they are implemented.
 
-Before starting this challenge, make sure you've read the "Welcome" part of the
-book that contains these chapters:
+## About the project
 
-- [Introduction](https://craftinginterpreters.com/introduction.html) (chapter 1)
-- [A Map of the Territory](https://craftinginterpreters.com/a-map-of-the-territory.html)
-  (chapter 2)
-- [The Lox Language](https://craftinginterpreters.com/the-lox-language.html)
-  (chapter 3)
+This project follows the interpreter-building concepts introduced in [Crafting Interpreters](https://craftinginterpreters.com/) by Robert Nystrom. The challenge focuses on building a tree-walk interpreter for the Lox language.
 
-These chapters don't involve writing code, so they won't be covered in this
-challenge. This challenge will start from chapter 4,
-[Scanning](https://craftinginterpreters.com/scanning.html).
+I was inspired to take on this project after seeing my friend Aditya Sutar build an interpreter in Go. I'm exploring the same area with TypeScript.
 
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
+## What I'm learning
 
-# Passing the first stage
+The implementation is being developed incrementally, with the following concepts on the roadmap:
 
-The entry point for your program is in `app/main.ts`. Study and uncomment the
-relevant code, and then run the command below to execute the tests on our
-servers:
+- [ ] **Scanning / Lexical analysis** — convert source code into tokens.
+- [ ] **Parsing** — turn tokens into a structured representation.
+- [ ] **Abstract Syntax Tree (AST)** — represent expressions and statements.
+- [ ] **Evaluation** — evaluate expressions and execute statements.
+- [ ] **Runtime behaviour** — handle language features and runtime errors.
 
-```sh
+The checklist reflects the project's progress and will be updated as each part is implemented.
+
+## Tech stack
+
+- [TypeScript](https://www.typescriptlang.org/)
+- [Bun](https://bun.sh/) — runtime and development tooling
+- [CodeCrafters](https://codecrafters.io/) — challenge platform
+
+## Getting started
+
+### Prerequisites
+
+- [Bun](https://bun.sh/docs/installation) installed
+- Git
+
+### Setup
+
+```bash
+git clone https://github.com/aakashmane15/interpreter-in-typescript.git
+cd interpreter-in-typescript
+bun install
+```
+
+### Run
+
+The CodeCrafters launcher is:
+
+```bash
+./your_program.sh tokenize <path-to-file>
+```
+
+For local development, the package also provides:
+
+```bash
+bun run dev
+```
+
+The implementation is evolving alongside the challenge, so supported commands and language features may change as new stages are completed.
+
+## Project structure
+
+```text
+.
+├── app/
+│   └── main.ts        # Interpreter entry point
+├── your_program.sh    # CodeCrafters execution script
+├── package.json
+├── tsconfig.json
+└── codecrafters.yml
+```
+
+## Progress and testing
+
+Submit the current implementation to CodeCrafters with:
+
+```bash
 codecrafters submit
 ```
 
-Time to move on to the next stage!
+Each stage adds another piece of the interpreter. This README will evolve with the implementation, including the supported language features and examples.
 
-# Stage 2 & beyond
+## Acknowledgements
 
-Note: This section is for stages 2 and beyond.
-
-1. Ensure you have `bun (1.3)` installed locally
-2. Run `./your_program.sh` to run your program, which is implemented in
-   `app/main.ts`.
-3. Run `codecrafters submit` to submit your solution to CodeCrafters. Test
-   output will be streamed to your terminal.
+- Aditya Sutar for inspiring me to explore interpreter development.
+- [Robert Nystrom](https://craftinginterpreters.com/) for *Crafting Interpreters*.
+- [CodeCrafters](https://codecrafters.io/) for the hands-on challenge.
