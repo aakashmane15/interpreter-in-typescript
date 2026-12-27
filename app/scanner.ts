@@ -69,6 +69,13 @@ export class Scanner {
           this.addToken(TokenType.EQUAL, "=");
         }
         break;
+      case "!":
+        if (this.match("=")) {
+          this.addToken(TokenType.BANG_EQUAL, "!=");
+        } else {
+          this.addToken(TokenType.BANG, "!");
+        }
+        break;
       case " ":
       case "\r":
       case "\t":
