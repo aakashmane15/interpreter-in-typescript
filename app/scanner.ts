@@ -57,7 +57,13 @@ export class Scanner {
         this.addToken(TokenType.SEMICOLON, ";");
         break;
       case "/":
-        this.addToken(TokenType.SLASH, "/");
+        if (this.match("/")) {
+          while (this.peek() !== "\n" && !this.isAtEnd()) {
+            this.advance();
+          }
+        } else {
+          this.addToken(TokenType.SLASH, "/");
+        }
         break;
       case "*":
         this.addToken(TokenType.STAR, "*");
