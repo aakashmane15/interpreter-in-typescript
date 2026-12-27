@@ -103,6 +103,7 @@ export class Scanner {
     } else if (this.source[this.current] !== expected) {
       return false;
     } else {
+      this.current++;
       return true;
     }
   }
