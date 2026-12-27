@@ -10,6 +10,8 @@ export enum TokenType {
   RIGHT_PAREN,
   LEFT_BRACE,
   RIGHT_BRACE,
+  EQUAL,
+  EQUAL_EQUAL,
   EOF,
 }
 
