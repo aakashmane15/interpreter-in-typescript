@@ -66,6 +66,9 @@ export class Scanner {
       case "\t":
         // Ignore the whitespace between tokens
         break;
+      case "\n":
+        this.line++;
+        break;
       default:
         this.error(this.line, `Unexpected character: ${char}`);
         break;
