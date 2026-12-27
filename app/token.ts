@@ -18,6 +18,7 @@ export enum TokenType {
   LESS_EQUAL,
   GREATER,
   GREATER_EQUAL,
+  STRING,
   EOF,
 }
 
