@@ -1,9 +1,9 @@
-import type { BoundSocketOptions } from "node:net";
 import { Token, TokenType } from "./token";
 
 export class Scanner {
   private readonly source: string;
   private readonly tokens: Token[] = [];
+  private start: number = 0;
   private current: number = 0;
   private line: number = 1;
   private hadError: boolean = false;
@@ -13,7 +13,8 @@ export class Scanner {
   }
 
   scanTokens(): Token[] {
-    while (this.current < this.source.length) {
+    while (!this.isAtEnd()) {
+      this.start = this.current;
       this.scanToken();
     }
 
@@ -96,6 +97,9 @@ export class Scanner {
           this.addToken(TokenType.GREATER, ">");
         }
         break;
+      case '"':
+        this.string();
+        break;
       case " ":
       case "\r":
       case "\t":
@@ -108,6 +112,32 @@ export class Scanner {
         this.error(this.line, `Unexpected character: ${char}`);
         break;
     }
+  }
+
+  private string(): void {
+    const startLine = this.line;
+
+    // Reading until the closing quote, allowing new lines inside the string
+    while (this.peek() !== '"' && !this.isAtEnd()) {
+      if (this.peek() === "\n") {
+        this.line++;
+      }
+      this.advance();
+    }
+
+    if (this.isAtEnd()) {
+      this.error(startLine, "Unterminated string.");
+      return;
+    }
+
+    // Consume the closing quote
+    this.advance();
+
+    // Lexeme keeps the quotes
+    const lexeme = this.source.substring(this.start, this.current);
+    // Literals only store the value
+    const value = this.source.substring(this.start + 1, this.current - 1);
+    this.addToken(TokenType.STRING, lexeme, value);
   }
 
   private advance(): string {
@@ -139,8 +169,12 @@ export class Scanner {
     return this.current >= this.source.length;
   }
 
-  private addToken(type: TokenType, lexeme: string): void {
-    this.tokens.push(new Token(type, lexeme, null, this.line));
+  private addToken(
+    type: TokenType,
+    lexeme: string,
+    literal: string | number | boolean | null = null,
+  ): void {
+    this.tokens.push(new Token(type, lexeme, literal, this.line));
   }
 
   private error(line: number, message: string): void {
