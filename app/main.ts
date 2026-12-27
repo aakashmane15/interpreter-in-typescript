@@ -31,3 +31,7 @@ const tokens = scanner.scanTokens();
 for (const token of tokens) {
   console.log(`${TokenType[token.type]} ${token.lexeme} ${token.literal}`);
 }
+
+if (scanner.hasError()) {
+  process.exit(65);
+}
