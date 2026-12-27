@@ -5,6 +5,7 @@ export class Scanner {
   private readonly tokens: Token[] = [];
   private current: number = 0;
   private line: number = 1;
+  private hadError: boolean = false;
 
   constructor(source: string) {
     this.source = source;
@@ -17,6 +18,10 @@ export class Scanner {
 
     this.tokens.push(new Token(TokenType.EOF, "", null, this.line));
     return this.tokens;
+  }
+
+  hasError(): boolean {
+    return this.hadError;
   }
 
   private scanToken(): void {
@@ -56,8 +61,13 @@ export class Scanner {
       case "*":
         this.addToken(TokenType.STAR, "*");
         break;
+      case " ":
+      case "\r":
+      case "\t":
+        // Ignore the whitespace between tokens
+        break;
       default:
-        // Unkown characters are ignored for now
+        //
         break;
     }
   }
@@ -70,5 +80,10 @@ export class Scanner {
 
   private addToken(type: TokenType, lexeme: string): void {
     this.tokens.push(new Token(type, lexeme, null, this.line));
+  }
+
+  private error(line: number, message: string): void {
+    console.error(`[line: ${this.line}] Error: ${message}`);
+    this.hadError = true;
   }
 }
