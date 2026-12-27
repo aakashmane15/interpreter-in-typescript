@@ -1,3 +1,4 @@
+import type { BoundSocketOptions } from "node:net";
 import { Token, TokenType } from "./token";
 
 export class Scanner {
@@ -60,6 +61,12 @@ export class Scanner {
         break;
       case "*":
         this.addToken(TokenType.STAR, "*");
+      case "=":
+        if (this.match("=")) {
+          this.addToken(TokenType.EQUAL_EQUAL, "==");
+        } else {
+          this.addToken(TokenType.EQUAL, "=");
+        }
         break;
       case " ":
       case "\r":
@@ -79,6 +86,28 @@ export class Scanner {
     const char = this.source[this.current];
     this.current++;
     return char;
+  }
+
+  private peek(): string {
+    if (this.isAtEnd()) {
+      return "";
+    }
+
+    return this.source[this.current];
+  }
+
+  private match(expected: string): boolean {
+    if (this.isAtEnd()) {
+      return false;
+    } else if (this.source[this.current] !== expected) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+  private isAtEnd(): boolean {
+    return this.current >= this.source.length;
   }
 
   private addToken(type: TokenType, lexeme: string): void {
