@@ -67,7 +67,7 @@ export class Scanner {
         // Ignore the whitespace between tokens
         break;
       default:
-        //
+        this.error(this.line, `Unexpected character: ${char}`);
         break;
     }
   }
