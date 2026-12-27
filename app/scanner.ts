@@ -75,12 +75,14 @@ export class Scanner {
         } else {
           this.addToken(TokenType.BANG, "!");
         }
+        break;
       case "<":
         if (this.match("=")) {
           this.addToken(TokenType.LESS_EQUAL, "<=");
         } else {
           this.addToken(TokenType.LESS, "<");
         }
+        break;
       case ">":
         if (this.match("=")) {
           this.addToken(TokenType.GREATER_EQUAL, ">=");
