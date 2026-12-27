@@ -83,7 +83,7 @@ export class Scanner {
   }
 
   private error(line: number, message: string): void {
-    console.error(`[line: ${line}] Error: ${message}`);
+    console.error(`[line ${line}] Error: ${message}`);
     this.hadError = true;
   }
 }
