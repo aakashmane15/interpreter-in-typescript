@@ -61,6 +61,7 @@ export class Scanner {
         break;
       case "*":
         this.addToken(TokenType.STAR, "*");
+        break;
       case "=":
         if (this.match("=")) {
           this.addToken(TokenType.EQUAL_EQUAL, "==");
