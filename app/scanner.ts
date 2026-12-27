@@ -75,6 +75,18 @@ export class Scanner {
         } else {
           this.addToken(TokenType.BANG, "!");
         }
+      case "<":
+        if (this.match("=")) {
+          this.addToken(TokenType.LESS_EQUAL, "<=");
+        } else {
+          this.addToken(TokenType.LESS, "<");
+        }
+      case ">":
+        if (this.match("=")) {
+          this.addToken(TokenType.GREATER_EQUAL, ">=");
+        } else {
+          this.addToken(TokenType.GREATER, ">");
+        }
         break;
       case " ":
       case "\r":
