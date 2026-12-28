@@ -109,7 +109,11 @@ export class Scanner {
         this.line++;
         break;
       default:
-        this.error(this.line, `Unexpected character: ${char}`);
+        if (this.isDigit(char)) {
+          this.number();
+        } else {
+          this.error(this.line, `Unexpected character: ${char}`);
+        }
         break;
     }
   }
@@ -140,6 +144,24 @@ export class Scanner {
     this.addToken(TokenType.STRING, lexeme, value);
   }
 
+  private number(): void {
+    while (this.isDigit(this.peek())) {
+      this.advance();
+
+      //Decimal part
+      if (this.peek() === "." && this.isDigit(this.peekNext())) {
+        this.advance();
+      }
+
+      while (this.isDigit(this.peek())) {
+        this.advance();
+      }
+    }
+
+    const lexeme = this.source.substring(this.start, this.current);
+    this.addToken(TokenType.NUMBER, lexeme, Number(lexeme));
+  }
+
   private advance(): string {
     const char = this.source[this.current];
     this.current++;
@@ -154,6 +176,14 @@ export class Scanner {
     return this.source[this.current];
   }
 
+  private peekNext(): string {
+    if (this.current + 1 >= this.source.length) {
+      return "";
+    }
+
+    return this.source[this.current + 1];
+  }
+
   private match(expected: string): boolean {
     if (this.isAtEnd()) {
       return false;
@@ -163,6 +193,10 @@ export class Scanner {
       this.current++;
       return true;
     }
+  }
+
+  private isDigit(char: string): boolean {
+    return char >= "0" && char <= "9";
   }
 
   private isAtEnd(): boolean {
