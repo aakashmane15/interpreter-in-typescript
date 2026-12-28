@@ -147,15 +147,14 @@ export class Scanner {
   private number(): void {
     while (this.isDigit(this.peek())) {
       this.advance();
+    }
+    //Decimal part
+    if (this.peek() === "." && this.isDigit(this.peekNext())) {
+      this.advance();
+    }
 
-      //Decimal part
-      if (this.peek() === "." && this.isDigit(this.peekNext())) {
-        this.advance();
-      }
-
-      while (this.isDigit(this.peek())) {
-        this.advance();
-      }
+    while (this.isDigit(this.peek())) {
+      this.advance();
     }
 
     const lexeme = this.source.substring(this.start, this.current);
