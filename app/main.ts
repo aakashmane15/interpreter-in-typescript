@@ -29,6 +29,11 @@ const scanner = new Scanner(fileContent);
 const tokens = scanner.scanTokens();
 
 for (const token of tokens) {
+  const literal =
+    typeof token.literal === "number" && Number.isInteger(token.literal)
+      ? token.literal.toFixed(1)
+      : String(token.literal);
+
   console.log(`${TokenType[token.type]} ${token.lexeme} ${token.literal}`);
 }
 
