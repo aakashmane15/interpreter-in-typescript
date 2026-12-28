@@ -34,7 +34,7 @@ for (const token of tokens) {
       ? token.literal.toFixed(1)
       : String(token.literal);
 
-  console.log(`${TokenType[token.type]} ${token.lexeme} ${token.literal}`);
+  console.log(`${TokenType[token.type]} ${token.lexeme} ${literal}`);
 }
 
 if (scanner.hasError()) {
