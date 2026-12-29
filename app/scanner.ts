@@ -1,4 +1,4 @@
-import { Token, TokenType } from "./token";
+import { KEYWORDS, Token, TokenType } from "./token";
 
 export class Scanner {
   private readonly source: string;
@@ -111,6 +111,8 @@ export class Scanner {
       default:
         if (this.isDigit(char)) {
           this.number();
+        } else if (this.isAlpha(char)) {
+          this.identifier();
         } else {
           this.error(this.line, `Unexpected character: ${char}`);
         }
@@ -161,6 +163,18 @@ export class Scanner {
     this.addToken(TokenType.NUMBER, lexeme, Number(lexeme));
   }
 
+  private identifier(): void {
+    while (this.isAlphaNumeric(this.peek())) {
+      this.advance();
+    }
+
+    const text = this.source.substring(this.start, this.current);
+
+    // Reserved words get an independent token type, everything else is an identifier
+    const type = KEYWORDS.get(text) ?? TokenType.IDENTIFIER;
+    this.addToken(type, text);
+  }
+
   private advance(): string {
     const char = this.source[this.current];
     this.current++;
@@ -196,6 +210,18 @@ export class Scanner {
 
   private isDigit(char: string): boolean {
     return char >= "0" && char <= "9";
+  }
+
+  private isAlpha(char: string): boolean {
+    return (
+      (char >= "a" && char <= "z") ||
+      (char >= "A" && char <= "Z") ||
+      char === "_"
+    );
+  }
+
+  private isAlphaNumeric(char: string): boolean {
+    return this.isAlpha(char) || this.isDigit(char);
   }
 
   private isAtEnd(): boolean {
